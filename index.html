@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXPLORA PERÚ | Actividades Turísticas y Reservas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="header-principal">
+    <div class="header-contenido">
+      <a href="#" class="logo-marca">EXPLORA PERÚ</a>
+
+      <nav class="nav-enlaces" aria-label="Navegación principal">
+        <a href="#seccion-info" onclick="mostrarAvisoSeccion('Información turística de Explora Perú')">Información</a>
+        <a href="#seccion-actividades">Actividades</a>
+        <button type="button" class="btn-login" onclick="mostrarAvisoSeccion('Inicio de sesión para viajeros')">Iniciar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL (SEGMENTO 1) -->
+  <main id="seccion-actividades" class="contenedor-principal">
+    <section class="encabezado-seccion">
+      <h1>Actividades Turísticas en el Perú</h1>
+      <p>Descubre experiencias auténticas y reserva tu próxima aventura con confirmación inmediata.</p>
+    </section>
+
+    <!-- BARRA DE BÚSQUEDA Y CONTROLES -->
+    <div class="barra-controles">
+      <div class="buscador-box">
+        <input
+          type="search"
+          id="input-busqueda"
+          placeholder="Buscar actividad o destino (ej. Cusco, Paracas, Trekking)..."
+          aria-label="Buscar actividad"
+        >
+      </div>
+
+      <div class="controles-derecha">
+        <button type="button" id="btn-toggle-filtro" class="btn-control" onclick="alternarPanelFiltro()">
+          Filtro
+        </button>
+        <button type="button" id="btn-modo-oscuro" class="btn-control" onclick="alternarModoOscuro()">
+          Modo oscuro
+        </button>
+      </div>
+    </div>
+
+    <!-- PANEL DESPLEGABLE DE FILTROS -->
+    <div id="panel-filtros" class="panel-filtros">
+      <label for="select-categoria">Categoría:</label>
+      <select id="select-categoria" onchange="filtrarActividades()">
+        <option value="todas">Todas las categorías</option>
+        <option value="Aventura">Aventura</option>
+        <option value="Cultura">Cultura</option>
+        <option value="Naturaleza">Naturaleza</option>
+      </select>
+
+      <label for="select-precio">Presupuesto máximo:</label>
+      <select id="select-precio" onchange="filtrarActividades()">
+        <option value="9999">Sin límite</option>
+        <option value="150">Hasta S/ 150</option>
+        <option value="300">Hasta S/ 300</option>
+        <option value="500">Hasta S/ 500</option>
+      </select>
+
+      <button type="button" class="btn-limpiar-filtro" onclick="limpiarFiltros()">Limpiar</button>
+    </div>
+
+    <!-- GRILLA DE TARJETAS DE ACTIVIDADES -->
+    <section id="grilla-actividades" class="grilla-actividades" aria-live="polite"></section>
+  </main>
+
+  <!-- MODAL DE DETALLES DE ACTIVIDAD (SEGMENTO 1) -->
+  <div id="modal-detalle-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-contenedor modal-detalle" role="dialog" aria-modal="true" aria-labelledby="detalle-titulo">
+      <button type="button" class="btn-cerrar-modal" onclick="cerrarModalDetalle()" aria-label="Cerrar detalles">&times;</button>
+      <img id="detalle-img" src="" alt="" class="detalle-imagen">
+      <div class="detalle-cuerpo">
+        <span id="detalle-categoria" class="etiqueta-categoria">Categoría</span>
+        <h2 id="detalle-titulo">Título de la actividad</h2>
+        <p id="detalle-ubicacion" class="detalle-ubicacion"></p>
+        <p id="detalle-descripcion" class="detalle-descripcion"></p>
+        <div class="detalle-pie">
+          <span id="detalle-precio" class="precio-destacado">S/ 0.00</span>
+          <button type="button" id="detalle-btn-reservar" class="btn-reservar">Reservar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE RESERVA Y PAGO (SEGMENTO 2) -->
+  <div id="modal-reserva-overlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-contenedor" role="dialog" aria-modal="true" aria-labelledby="reserva-titulo">
+      <button type="button" class="btn-cerrar-modal" onclick="cerrarModalReserva()" aria-label="Cerrar reserva">&times;</button>
+
+      <!-- PASO 1: CONFIRMACIÓN DE RESERVA -->
+      <div id="paso-confirmacion" class="paso-modal activo">
+        <div class="resumen-tarjeta">
+          <img id="reserva-img" src="" alt="Destino seleccionado" class="reserva-imagen">
+          <div class="reserva-info">
+            <h3 id="reserva-titulo">Nombre del Tour</h3>
+            <p id="reserva-precio" class="precio-destacado">S/ 0.00</p>
+          </div>
+        </div>
+
+        <p class="pregunta-confirmacion">¿Desea realizar el pago de este viaje?</p>
+
+        <div class="botones-decision">
+          <button type="button" class="btn-si" onclick="mostrarFormularioPago()">Sí</button>
+          <button type="button" class="btn-no" onclick="cerrarModalReserva()">No</button>
+        </div>
+      </div>
+
+      <!-- PASO 2: FORMULARIO DE PAGO -->
+      <div id="paso-pago" class="paso-modal">
+        <h3 class="titulo-pago">Proceso de Pago</h3>
+        <p class="subtitulo-pago">
+          Pagando: <strong id="pago-resumen-titulo">Tour</strong>
+          (<span id="pago-resumen-precio">S/ 0.00</span>)
+        </p>
+
+        <!-- Iconos de Visa y Apple Card -->
+        <div class="metodos-pago-iconos" aria-label="Métodos de pago aceptados: Visa y Apple Card">
+          <div class="tarjeta-badge" title="Visa">
+            <svg viewBox="0 0 48 32" width="56" height="36" fill="none">
+              <rect width="48" height="32" rx="4" fill="#1A1F71"/>
+              <text x="24" y="21" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-style="italic" font-size="13" text-anchor="middle">VISA</text>
+            </svg>
+          </div>
+
+          <div class="tarjeta-badge" title="Apple Card">
+            <svg viewBox="0 0 48 32" width="56" height="36" fill="none">
+              <rect width="48" height="32" rx="4" fill="#111111"/>
+              <path d="M18.6 11.4c.5-.6.8-1.4.7-2.2-.7 0-1.6.5-2.1 1.1-.4.5-.8 1.3-.7 2.1.8.1 1.6-.4 2.1-1zm.7 1.2c-1.2-.1-2.2.7-2.7.7-.6 0-1.4-.6-2.3-.6-1.2 0-2.3.7-2.9 1.8-1.2 2.1-.3 5.3.9 7 .6.8 1.3 1.8 2.2 1.7.9 0 1.2-.6 2.3-.6 1.1 0 1.3.6 2.3.6.9 0 1.5-.8 2.1-1.7.7-1 1-1.9 1-2 0 0-1.9-.7-1.9-2.9 0-1.8 1.5-2.7 1.6-2.8-.9-1.3-2.2-1.4-2.8-1.2z" fill="#FFFFFF"/>
+              <text x="31" y="20" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="600" font-size="9" text-anchor="middle">Card</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Campos de Tarjeta -->
+        <form id="form-pago" onsubmit="procesarPedido(event)">
+          <div class="campo-grupo">
+            <label for="num-tarjeta">Número de la tarjeta</label>
+            <input type="text" id="num-tarjeta" placeholder="0000 0000 0000 0000" maxlength="19" required>
+          </div>
+
+          <div class="campo-fila">
+            <div class="campo-grupo">
+              <label for="fecha-exp">Fecha</label>
+              <input type="text" id="fecha-exp" placeholder="MM/AA" maxlength="5" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="cvv-tarjeta">CVV</label>
+              <input type="password" id="cvv-tarjeta" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-realizar-pedido">Realizar el pedido</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+/* === PALETA 60-30-10 EXPLORA PERÚ ===
+   60% Blanco / Superficies claras (#ffffff / #f8fafc)
+   30% Verde oscuro (#1b4332)
+   10% Verde claro (#2d6a4f / #52b788)
+*/
+
+:root {
+  --bg-principal: #ffffff;
+  --bg-suave: #f8fafc;
+  --bg-tarjeta: #ffffff;
+  --texto-principal: #1e293b;
+  --texto-secundario: #475569;
+  --borde-suave: #e2e8f0;
+  --verde-oscuro: #1b4332;
+  --verde-claro: #2d6a4f;
+  --verde-acento: #52b788;
+  --texto-sobre-verde: #ffffff;
+  --sombra-suave: 0 6px 18px rgba(27, 67, 50, 0.08);
+}
+
+body.dark-mode {
+  --bg-principal: #0f172a;
+  --bg-suave: #1e293b;
+  --bg-tarjeta: #1e293b;
+  --texto-principal: #f8fafc;
+  --texto-secundario: #cbd5e1;
+  --borde-suave: #334155;
+  --verde-oscuro: #143326;
+  --verde-claro: #40916c;
+  --verde-acento: #74c69d;
+  --texto-sobre-verde: #ffffff;
+  --sombra-suave: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* === ENCABEZADO (30% VERDE OSCURO) === */
+.header-principal {
+  background-color: var(--verde-oscuro);
+  color: var(--texto-sobre-verde);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.header-contenido {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.95rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo-marca {
+  color: var(--texto-sobre-verde);
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.nav-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-enlaces a {
+  color: var(--texto-sobre-verde);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.nav-enlaces a:hover {
+  color: var(--verde-acento);
+}
+
+.btn-login {
+  background-color: var(--verde-claro);
+  color: var(--texto-sobre-verde);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-login:hover {
+  filter: brightness(1.08);
+}
+
+/* === CONTENIDO PRINCIPAL (60% BLANCO) === */
+.contenedor-principal {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+}
+
+.encabezado-seccion {
+  margin-bottom: 1.5rem;
+}
+
+.encabezado-seccion h1 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.85rem;
+  color: var(--verde-oscuro);
+}
+
+body.dark-mode .encabezado-seccion h1 {
+  color: var(--verde-acento);
+}
+
+.encabezado-seccion p {
+  margin: 0;
+  color: var(--texto-secundario);
+}
+
+/* === BARRA SUPERIOR DE BÚSQUEDA Y CONTROLES === */
+.barra-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.buscador-box {
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+.buscador-box input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--borde-suave);
+  border-radius: 8px;
+  background-color: var(--bg-tarjeta);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.buscador-box input:focus {
+  border-color: var(--verde-claro);
+}
+
+.controles-derecha {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.btn-control {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--verde-oscuro);
+  background-color: var(--bg-tarjeta);
+  color: var(--verde-oscuro);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+body.dark-mode .btn-control {
+  border-color: var(--verde-acento);
+  color: var(--verde-acento);
+}
+
+.btn-control:hover,
+.btn-control.activo {
+  background-color: var(--verde-oscuro);
+  color: var(--texto-sobre-verde);
+}
+
+/* === PANEL DE FILTROS === */
+.panel-filtros {
+  display: none;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.5rem;
+  background-color: var(--bg-suave);
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+}
+
+.panel-filtros.abierto {
+  display: flex;
+}
+
+.panel-filtros label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.panel-filtros select {
+  padding: 0.45rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--borde-suave);
+  background-color: var(--bg-tarjeta);
+  color: var(--texto-principal);
+}
+
+.btn-limpiar-filtro {
+  margin-left: auto;
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--verde-claro);
+  color: var(--texto-sobre-verde);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* === GRILLA Y TARJETAS DE ACTIVIDADES === */
+.grilla-actividades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-actividad {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.tarjeta-actividad:hover {
+  transform: translateY(-4px);
+}
+
+.tarjeta-imagen {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-cuerpo {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.etiqueta-categoria {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(45, 106, 79, 0.14);
+  color: var(--verde-claro);
+  margin-bottom: 0.5rem;
+}
+
+body.dark-mode .etiqueta-categoria {
+  background-color: rgba(116, 198, 157, 0.18);
+  color: var(--verde-acento);
+}
+
+.tarjeta-titulo {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.15rem;
+  color: var(--verde-oscuro);
+}
+
+body.dark-mode .tarjeta-titulo {
+  color: var(--texto-principal);
+}
+
+.tarjeta-ubicacion {
+  margin: 0 0 0.6rem 0;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+}
+
+.tarjeta-descripcion {
+  margin: 0 0 1rem 0;
+  font-size: 0.92rem;
+  color: var(--texto-secundario);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--borde-suave);
+}
+
+.tarjeta-precio {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--verde-claro);
+}
+
+body.dark-mode .tarjeta-precio {
+  color: var(--verde-acento);
+}
+
+.tarjeta-acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-detalle {
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--borde-suave);
+  background-color: transparent;
+  color: var(--texto-principal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-detalle:hover {
+  background-color: var(--bg-suave);
+}
+
+.btn-reservar {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: none;
+  background-color: var(--verde-claro);
+  color: var(--texto-sobre-verde);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-reservar:hover {
+  background-color: var(--verde-oscuro);
+}
+
+/* === MODALES COMPARTIDOS (DETALLE Y RESERVA/PAGO) === */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal-overlay.activo {
+  display: flex;
+}
+
+.modal-contenedor {
+  background-color: var(--bg-tarjeta);
+  color: var(--texto-principal);
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  padding: 1.75rem;
+  position: relative;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+  border-top: 6px solid var(--verde-oscuro);
+  animation: aparecerModal 0.22s ease-out;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.btn-cerrar-modal {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--texto-secundario);
+  cursor: pointer;
+}
+
+.btn-cerrar-modal:hover {
+  color: var(--verde-oscuro);
+}
+
+/* Modal Detalle (Segmento 1) */
+.detalle-imagen {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+}
+
+.detalle-cuerpo h2 {
+  margin: 0.25rem 0 0.4rem 0;
+  color: var(--verde-oscuro);
+}
+
+body.dark-mode .detalle-cuerpo h2 {
+  color: var(--verde-acento);
+}
+
+.detalle-ubicacion {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.detalle-descripcion {
+  margin: 0 0 1.2rem 0;
+  line-height: 1.5;
+  color: var(--texto-secundario);
+}
+
+.detalle-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Pasos dentro del Modal de Reserva (Segmento 2) */
+.paso-modal {
+  display: none;
+}
+
+.paso-modal.activo {
+  display: block;
+}
+
+.resumen-tarjeta {
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+  background-color: var(--bg-suave);
+}
+
+.reserva-imagen {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  display: block;
+}
+
+.reserva-info {
+  padding: 0.85rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reserva-info h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--verde-oscuro);
+}
+
+body.dark-mode .reserva-info h3 {
+  color: var(--verde-acento);
+}
+
+.precio-destacado {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--verde-claro);
+  white-space: nowrap;
+}
+
+body.dark-mode .precio-destacado {
+  color: var(--verde-acento);
+}
+
+.pregunta-confirmacion {
+  text-align: center;
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 0 0 1.2rem 0;
+}
+
+.botones-decision {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-si,
+.btn-no {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-si {
+  background-color: var(--verde-oscuro);
+  color: var(--texto-sobre-verde);
+}
+
+.btn-si:hover {
+  background-color: var(--verde-claro);
+}
+
+.btn-no {
+  background-color: var(--borde-suave);
+  color: var(--texto-principal);
+}
+
+.btn-no:hover {
+  filter: brightness(0.95);
+}
+
+/* Formulario de Pago (Segmento 2) */
+.titulo-pago {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.3rem;
+  color: var(--verde-oscuro);
+}
+
+body.dark-mode .titulo-pago {
+  color: var(--verde-acento);
+}
+
+.subtitulo-pago {
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.metodos-pago-iconos {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  padding: 0.65rem;
+  background-color: var(--bg-suave);
+  border-radius: 8px;
+  border: 1px solid var(--borde-suave);
+}
+
+.tarjeta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14);
+}
+
+.campo-grupo {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo-grupo label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.campo-grupo input {
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--borde-suave);
+  border-radius: 6px;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.campo-grupo input:focus {
+  border-color: var(--verde-claro);
+}
+
+.campo-fila {
+  display: flex;
+  gap: 0.85rem;
+}
+
+.campo-fila .campo-grupo {
+  flex: 1;
+}
+
+.btn-realizar-pedido {
+  width: 100%;
+  padding: 0.85rem;
+  margin-top: 0.35rem;
+  background-color: var(--verde-claro);
+  color: var(--texto-sobre-verde);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-realizar-pedido:hover {
+  background-color: var(--verde-oscuro);
+}
